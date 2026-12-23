@@ -1,5 +1,7 @@
 # ferroboot
 
+<p align="center"><img src="https://raw.githubusercontent.com/datteroandrea/ferroboot/main/assets/social-preview.png" alt="ferroboot: batteries-included backend framework for Rust" width="720"></p>
+
 [![CI](https://github.com/datteroandrea/ferroboot/actions/workflows/ci.yml/badge.svg)](https://github.com/datteroandrea/ferroboot/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/ferroboot.svg)](https://crates.io/crates/ferroboot)
 [![docs.rs](https://img.shields.io/docsrs/ferroboot)](https://docs.rs/ferroboot)
