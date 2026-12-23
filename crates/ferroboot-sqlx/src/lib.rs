@@ -12,9 +12,6 @@
 //! `#[inject] pool: Arc<PgPool>`. A pool given with `App::provide` is used as-is, which lets
 //! tests point at a test container.
 
-use std::sync::Arc;
-use std::time::Duration;
-
 use ferroboot_core::{ConfigSection, Result, StartupError};
 use serde::Deserialize;
 
@@ -89,7 +86,7 @@ macro_rules! sqlx_starter {
             }
 
             async fn build(&self, ctx: &ferroboot_core::Context) -> Result<()> {
-                let pool: Arc<$pool> = match ctx.get::<$pool>()? {
+                let pool: ::std::sync::Arc<$pool> = match ctx.get::<$pool>()? {
                     Some(provided) => {
                         tracing::info!("using the provided {} pool", $label);
                         provided
@@ -99,9 +96,9 @@ macro_rules! sqlx_starter {
                         let mut options = sqlx::pool::PoolOptions::<$db>::new()
                             .max_connections(cfg.max_connections)
                             .min_connections(cfg.min_connections)
-                            .acquire_timeout(Duration::from_secs(cfg.acquire_timeout_secs));
+                            .acquire_timeout(::std::time::Duration::from_secs(cfg.acquire_timeout_secs));
                         if cfg.idle_timeout_secs > 0 {
-                            options = options.idle_timeout(Duration::from_secs(cfg.idle_timeout_secs));
+                            options = options.idle_timeout(::std::time::Duration::from_secs(cfg.idle_timeout_secs));
                         }
                         let pool = options.connect(&cfg.url).await.map_err(|e| {
                             StartupError::new(
@@ -122,13 +119,13 @@ macro_rules! sqlx_starter {
                             migrator.run(&pool).await?;
                             tracing::info!(path = %cfg.migrations_path, "migrations applied");
                         }
-                        let pool = Arc::new(pool);
+                        let pool = ::std::sync::Arc::new(pool);
                         ctx.insert(pool.clone());
                         pool
                     }
                 };
 
-                ctx.add_to::<dyn ferroboot_core::health::HealthIndicator>(Arc::new($health(pool.clone())));
+                ctx.add_to::<dyn ferroboot_core::health::HealthIndicator>(::std::sync::Arc::new($health(pool.clone())));
                 ctx.on_shutdown("database", move |_| async move {
                     pool.close().await;
                     Ok(())
@@ -138,7 +135,7 @@ macro_rules! sqlx_starter {
         }
 
         #[cfg(feature = $feature)]
-        struct $health(Arc<$pool>);
+        struct $health(::std::sync::Arc<$pool>);
 
         #[cfg(feature = $feature)]
         #[ferroboot_core::async_trait]
