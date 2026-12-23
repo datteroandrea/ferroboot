@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this. A minimal reproduction gets it fixed fastest.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Code, config (`config/app.toml`) and commands. A link to a small repository is ideal.
+      render: rust
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Logs or error output
+      description: Include the full `APPLICATION FAILED TO START` report if there is one.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: ferroboot version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: rust
+    attributes:
+      label: Rust version (`rustc --version`) and OS
+    validations:
+      required: true

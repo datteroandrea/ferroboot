@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - run: cargo test --workspace --all-features
+      - run: cargo doc --workspace --all-features --no-deps
+
+  generator:
+    # Generates projects with the CLI and checks that they build, lint and pass their tests.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build -p cargo-ferroboot
+      - name: Generate and test projects
+        run: |
+          set -e
+          mkdir -p /tmp/gen && cd /tmp/gen
+          B=$GITHUB_WORKSPACE/target/debug/cargo-ferroboot
+          $B ferroboot new web-sqlite --with web,actuator,sqlite,docker,ci --path $GITHUB_WORKSPACE
+          $B ferroboot new web-pg --with web,actuator,postgres --path $GITHUB_WORKSPACE
+          $B ferroboot new worker --with sqlite --path $GITHUB_WORKSPACE
+          for p in web-sqlite web-pg worker; do
+            (cd $p && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test)
+          done

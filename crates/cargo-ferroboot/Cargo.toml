@@ -1,0 +1,18 @@
+[package]
+name = "cargo-ferroboot"
+description = "Project generator for ferroboot: `cargo ferroboot new my-app --with web,actuator,postgres`."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories = ["command-line-utilities", "development-tools::cargo-plugins"]
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

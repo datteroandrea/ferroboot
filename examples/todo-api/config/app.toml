@@ -1,0 +1,26 @@
+# Base configuration. config/app-<profile>.toml overrides it, and APP_* environment
+# variables override both (APP_SERVER__PORT=9000 sets server.port).
+
+[app]
+name = "todo-api"
+version = "0.1.0"
+
+[logging]
+level = "info"
+
+[server]
+port = 8080
+
+[actuator]
+expose = ["health", "info", "metrics", "env", "components"]
+
+[database]
+url = "sqlite://todos.db?mode=rwc"
+run_migrations = true
+
+[todos]
+max_items = 100
+max_title_len = 200
+
+[info]
+description = "A todo REST API built with ferroboot"

@@ -1,0 +1,7 @@
+[logging]
+format = "json"
+banner = false
+
+[actuator]
+expose = ["health", "info", "metrics"]
+show_details = false
