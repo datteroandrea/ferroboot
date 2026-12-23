@@ -13,9 +13,9 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-rust-version = "1.80"
+rust-version = "1.94"
 license = "MIT"
 repository = "https://github.com/datteroandrea/ferroboot"
 homepage = "https://github.com/datteroandrea/ferroboot"
@@ -25,13 +25,13 @@ categories = ["web-programming::http-server", "config"]
 
 [workspace.dependencies]
 # internal
-ferroboot = { path = "crates/ferroboot", version = "0.1.0" }
-ferroboot-core = { path = "crates/ferroboot-core", version = "0.1.0" }
-ferroboot-macros = { path = "crates/ferroboot-macros", version = "0.1.0" }
-ferroboot-web = { path = "crates/ferroboot-web", version = "0.1.0" }
-ferroboot-actuator = { path = "crates/ferroboot-actuator", version = "0.1.0" }
-ferroboot-sqlx = { path = "crates/ferroboot-sqlx", version = "0.1.0" }
-ferroboot-test = { path = "crates/ferroboot-test", version = "0.1.0" }
+ferroboot = { path = "crates/ferroboot", version = "0.2.0" }
+ferroboot-core = { path = "crates/ferroboot-core", version = "0.2.0" }
+ferroboot-macros = { path = "crates/ferroboot-macros", version = "0.2.0" }
+ferroboot-web = { path = "crates/ferroboot-web", version = "0.2.0" }
+ferroboot-actuator = { path = "crates/ferroboot-actuator", version = "0.2.0" }
+ferroboot-sqlx = { path = "crates/ferroboot-sqlx", version = "0.2.0" }
+ferroboot-test = { path = "crates/ferroboot-test", version = "0.2.0" }
 
 # external
 anyhow = "1"

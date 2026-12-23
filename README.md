@@ -5,7 +5,7 @@
 [![CI](https://github.com/datteroandrea/ferroboot/actions/workflows/ci.yml/badge.svg)](https://github.com/datteroandrea/ferroboot/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/ferroboot.svg)](https://crates.io/crates/ferroboot)
 [![docs.rs](https://img.shields.io/docsrs/ferroboot)](https://docs.rs/ferroboot)
-[![MSRV 1.80](https://img.shields.io/badge/MSRV-1.80-blue.svg)](Cargo.toml)
+[![MSRV 1.94](https://img.shields.io/badge/MSRV-1.94-blue.svg)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **A batteries-included framework for building backend services in Rust, inspired by Spring Boot.**
@@ -23,7 +23,7 @@ endpoints, test support and a project generator. It builds on axum, tower, sqlx 
 rather than replacing them: your routes are axum routers, your middleware is tower, and
 anything from those ecosystems keeps working.
 
-> Status: early (0.1). The API may change before 1.0.
+> Status: early (0.2). The API may change before 1.0.
 
 ```sh
 cargo install cargo-ferroboot

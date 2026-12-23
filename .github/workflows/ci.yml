@@ -24,6 +24,15 @@ jobs:
       - run: cargo test --workspace --all-features
       - run: cargo doc --workspace --all-features --no-deps
 
+  msrv:
+    # Keeps rust-version in Cargo.toml honest.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.94
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --workspace --all-features --all-targets --locked
+
   generator:
     # Generates projects with the CLI and checks that they build, lint and pass their tests.
     runs-on: ubuntu-latest

@@ -77,7 +77,9 @@ impl Project {
     }
     fn source(&self, krate: &str) -> String {
         match &self.dependency {
-            Dependency::CratesIo => "version = \"0.1\"".to_owned(),
+            Dependency::CratesIo => {
+                format!("version = \"{}\"", compatible_version(env!("CARGO_PKG_VERSION")))
+            }
             Dependency::Path(root) => format!("path = \"{}\"", root.join("crates").join(krate).display()),
             Dependency::Git(url) => format!("git = \"{url}\""),
         }
@@ -85,6 +87,18 @@ impl Project {
     /// The database the tests can really use.
     fn testable_db(&self) -> Option<Db> {
         self.db.filter(|d| *d != Db::MySql)
+    }
+}
+
+/// The Cargo requirement that accepts every release compatible with `version`:
+/// `"0.2"` for `0.2.x` and `"1"` for `1.x.y`, so generated projects follow the
+/// generator's own release line.
+fn compatible_version(version: &str) -> String {
+    let mut parts = version.split('.');
+    let major = parts.next().unwrap_or("0");
+    match major {
+        "0" => format!("0.{}", parts.next().unwrap_or("0")),
+        _ => major.to_owned(),
     }
 }
 
@@ -478,4 +492,16 @@ fn readme(p: &Project) -> String {
         s.push_str("\nThe tests start PostgreSQL with Docker, so Docker must be running.\n");
     }
     s
+}
+
+#[cfg(test)]
+mod version_tests {
+    use super::compatible_version;
+
+    #[test]
+    fn requirement_follows_the_release_line() {
+        assert_eq!(compatible_version("0.2.0"), "0.2");
+        assert_eq!(compatible_version("0.10.3"), "0.10");
+        assert_eq!(compatible_version("1.4.2"), "1");
+    }
 }
